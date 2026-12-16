@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPI Procedure Text - Bahasa Inggris Fase F</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0f172a;font-family:system-ui,-apple-system,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:#f8fafc;color:#0f172a;display:flex;flex-direction:column;overflow:hidden}
+#hd{height:64px;background:#1e3a8a;color:#fff;display:flex;align-items:center;gap:20px;padding:0 24px;flex-shrink:0}
+#ttl{font-size:22px;font-weight:700;flex:1}
+#pw{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+#pb{width:220px;height:12px;background:#93a8e0;border-radius:6px;overflow:hidden}
+#pf{height:100%;width:0;background:#facc15;transition:width .4s}
+#c{flex:1;padding:18px 32px;overflow:hidden;font-size:19px;line-height:1.45}
+#ft{height:60px;background:#e2e8f0;display:flex;align-items:center;gap:20px;padding:0 24px;flex-shrink:0}
+#hint{flex:1;font-size:15px;color:#334155;text-align:center}
+#hint.w{color:#b91c1c;font-weight:700}
+button{font:inherit;cursor:pointer;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;border-radius:10px;padding:8px 16px;min-height:44px;font-weight:600;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.p{background:#1e3a8a;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button.sel{background:#dbeafe}
+button.on{background:#1e3a8a;color:#fff}
+h2{font-size:26px;color:#1e3a8a;margin-bottom:8px}
+.row{display:flex;gap:24px;height:100%}
+.col{flex:1;min-width:0}
+.box{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:14px 18px}
+.fb{margin-top:6px;padding:8px 12px;border-radius:8px;font-size:16px;display:none}
+.fb.ok{display:block;background:#dcfce7;color:#14532d;border:1px solid #16a34a}
+.fb.no{display:block;background:#fee2e2;color:#7f1d1d;border:1px solid #dc2626}
+.fb.in{display:block;background:#e0f2fe;color:#0c4a6e;border:1px solid #0284c7}
+.tag{display:inline-block;background:#fef9c3;border:1px solid #ca8a04;border-radius:6px;padding:1px 8px;font-weight:700;font-size:16px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:16px}
+.mc{text-align:left;padding:20px;border-radius:16px;min-height:200px;background:#fff;border:3px solid #1e3a8a}
+.mc b{font-size:26px;display:block;margin-bottom:8px}
+.st{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:20px;font-size:15px;background:#e2e8f0}
+.st.d{background:#16a34a;color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.flow span.n{background:#1e3a8a;color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;font-size:17px}
+.ord{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:6px 10px;background:#fff;border:2px solid #cbd5e1;border-radius:10px;font-size:17px}
+.ord.bad{border-color:#dc2626;background:#fee2e2}
+.ord.good{border-color:#16a34a;background:#dcfce7}
+.ord span{flex:1}
+.ord button{min-height:38px;padding:2px 12px}
+textarea{width:100%;height:60px;font:inherit;font-size:16px;padding:8px;border:2px solid #cbd5e1;border-radius:8px;resize:none}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="hd"><div id="ttl"></div><div id="pw"><span id="pp">0%</span><div id="pb"><div id="pf"></div></div></div><button onclick="go(1)">☰ Menu Utama</button></div>
+ <div id="c"></div>
+ <div id="ft"><button onclick="go(S.i-1)" id="bk">◀ Kembali</button><div id="hint"></div><button class="p" onclick="nx()" id="nx">Lanjut ▶</button></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const S={i:0,done:{},ref:{},wrong:{},tf:{},cls:{},seen:{},order:[3,0,4,2,1]};
+const ids=['cover','menu','tujuan','m1','m2','m3','m4','l1','l2','l3','ref'];
+const keys=['tujuan','m1','m2','m3','m4','l1','l2','l3','ref'];
+const MN={m1:'Definisi & Fungsi',m2:'Struktur',m3:'Unsur Kebahasaan',m4:'Menyusun Prosedur'};
+const TT={menu:'Menu Pembelajaran',tujuan:'Tujuan Pembelajaran',m1:'Materi 1 · Definisi & Fungsi',m2:'Materi 2 · Struktur Teks',m3:'Materi 3 · Unsur Kebahasaan',m4:'Materi 4 · Menyusun Prosedur',l1:'Latihan Soal 1 dari 3',l2:'Latihan Soal 2 dari 3',l3:'Latihan Soal 3 dari 3',ref:'Refleksi Pembelajaran'};
+const HT={menu:'Klik salah satu kartu untuk memulai atau melanjutkan.',tujuan:'Pelajari tujuan dan alur, lalu klik Lanjut.',m1:'Baca penjelasan, lalu jawab 3 pernyataan Benar/Salah sampai tepat semua.',m2:'Klik setiap bagian struktur sampai keempatnya terbuka.',m3:'Klasifikasikan 4 ungkapan. Perbaiki jika belum tepat.',m4:'Gunakan tombol ▲ ▼ untuk mengurutkan, lalu klik Periksa Urutan.',l1:'Pilih satu jawaban. Baca alasannya.',l2:'Pilih satu jawaban. Baca alasannya.',l3:'Pilih satu jawaban. Baca alasannya.',ref:'Nilai pemahamanmu per materi dan tulis catatan singkat.'};
+function pct(){return Math.round(keys.filter(k=>S.done[k]).length/keys.length*100)}
+function bar(){const p=pct();$('pp').textContent=p+'%';$('pf').style.width=p+'%'}
+function go(n){if(n<0||n>=ids.length)return;S.i=n;render()}
+function nx(){const k=ids[S.i];if((k[0]=='m'||k[0]=='l')&&!S.done[k]){const h=$('hint');h.textContent='Selesaikan aktivitas di halaman ini dulu agar pemahamanmu kuat.';h.className='w';return}go(S.i+1)}
+function render(){const k=ids[S.i],cv=k=='cover';$('hd').style.display=cv?'none':'flex';$('ft').style.display=cv?'none':'flex';$('ttl').textContent=TT[k]||'';$('c').innerHTML=V[k]();$('hint').textContent=HT[k]||'';$('hint').className='';$('bk').disabled=S.i<=1;$('nx').disabled=S.i==ids.length-1;$('c').style.padding=cv?'0':'18px 32px';if(k=='tujuan')S.done.tujuan=1;if(k=='m4')draw();if(k=='ref')recs();bar()}
+const cnt=p=>keys.filter(k=>k[0]==p&&S.done[k]).length;
+const st=(n,t)=>`<span class="st ${n==t?'d':''}">${n==0?'Belum dimulai':n==t?'✔ Selesai':n+' dari '+t+' selesai'}</span>`;
+/* DATA */
+const TF=[['Procedure text bertujuan menjelaskan cara membuat atau melakukan sesuatu secara berurutan.',true,'Fungsi procedure text memang memandu pembaca mengerjakan sesuatu langkah demi langkah.'],['Procedure text berisi pendapat penulis untuk meyakinkan pembaca tentang suatu isu.',false,'Teks yang berisi pendapat untuk meyakinkan pembaca adalah exposition, bukan procedure text.'],['Resep makanan, panduan memakai alat, dan petunjuk merakit adalah contoh procedure text.',true,'Ketiganya memberi petunjuk tindakan berurutan sehingga termasuk procedure text.']];
+const P=[['Goal (Tujuan)','Menyebut apa yang akan dibuat atau dilakukan, biasanya berupa judul.','How to Make Sweet Iced Tea'],['Materials (Bahan/Alat)','Daftar bahan dan alat yang disiapkan sebelum langkah dimulai.','You need: 2 tea bags, 300 ml hot water, 2 spoons of sugar, ice cubes, and a glass.'],['Steps (Langkah)','Tindakan berurutan secara kronologis, memakai kalimat perintah dan penanda waktu.','First, pour hot water into the glass. Then, put in the tea bags. Next, add sugar and stir gently. Finally, add ice cubes.'],['Closing (Penutup, opsional)','Kalimat penutup berupa hasil akhir atau tips. Tidak selalu ada.','Now your sweet iced tea is ready to serve.']];
+const CL=['Kalimat perintah','Penghubung waktu','Keterangan cara'];
+const CI=[['Open the lid.',0,'Diawali kata kerja bentuk dasar tanpa subjek, ciri kalimat perintah (imperative).'],['Meanwhile,',1,'Menunjukkan urutan atau waktu antarlangkah, seperti first, then, next, finally.'],['gently',2,'Menjelaskan bagaimana tindakan dilakukan (cara), biasanya berakhiran -ly.'],['Plug in the cable.',0,'Diawali kata kerja "plug" tanpa subjek yang memberi instruksi langsung.']];
+const ST=['Boil 300 ml of water in a pan.','Put the noodles into the boiling water.','Cook for three minutes and stir gently.','Add the seasoning and mix well.','Pour the noodles into a bowl and serve.'];
+const Q=[
+['Siti menulis: "How to Make Lemon Tea. 1. Boil the water. 2. Squeeze the lemon into a cup. 3. Pour the hot water." Judul sudah ada, tetapi pembaca bingung harus menyiapkan apa. Bagian struktur apa yang belum ada?',['Goal','Materials','Closing'],1,'Daftar bahan dan alat (Materials) belum ada, padahal itu perlu disiapkan sebelum langkah. Goal sudah ada pada judul, dan Closing bersifat opsional.','m2'],
+['Rudi menulis langkah memakai printer. Kalimat mana yang paling sesuai kaidah kebahasaan procedure text?',['The cable is plugged by you yesterday.','Plug the cable into the socket firmly, then press the power button.','You are plugging the cable and pressing the power button.'],1,'Procedure text memakai kalimat perintah (Plug..., press...), keterangan cara (firmly), dan penghubung waktu (then). Pilihan lain memakai pasif atau past/continuous tense yang tidak lazim.','m3'],
+['Temanmu menulis panduan "How to Use a Fire Extinguisher". Langkahnya acak: "Squeeze the handle" muncul sebelum "Pull the safety pin". Perbaikan terbaik?',['Tambahkan opini tentang bahayanya api.','Ubah semua kalimat ke past tense.','Urutkan langkah secara kronologis dan beri penanda waktu (first, then, finally).'],2,'Procedure text harus kronologis agar aman diikuti. Penanda waktu membantu pembaca. Opini dan past tense bukan ciri procedure text.','m4']];
+/* VIEWS */
+const V={
+cover:()=>`<div style="height:100%;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px"><div style="font-size:22px;letter-spacing:2px">MATERI PEMBELAJARAN INTERAKTIF</div><div style="font-size:72px;font-weight:800">Procedure Text</div><div style="font-size:26px;max-width:900px">Menyusun prosedur teks yang rinci dan sesuai kaidah kebahasaan</div><div style="font-size:21px;margin-top:10px">Bahasa Inggris · Fase F / Kelas XI<br>Pengembang: Linda</div><button class="p" style="background:#facc15;color:#0f172a;border-color:#facc15;font-size:24px;padding:14px 40px;margin-top:20px" onclick="go(1)">Mulai Pembelajaran ▶</button></div>`,
+menu:()=>`<div style="font-size:18px">Pilih kegiatan belajar. Kerjakan berurutan agar pemahamanmu bertahap.</div><div class="grid4">
+<button class="mc" onclick="go(2)"><b>🎯 Tujuan Pembelajaran</b>Capaian belajar dan peta alur materi.<br>${st(cnt('t'),1)}</button>
+<button class="mc" onclick="go(3)"><b>📘 Materi Lengkap</b>4 submateri bertahap dengan aktivitas interaktif.<br>${st(cnt('m'),4)}</button>
+<button class="mc" onclick="go(7)"><b>🧩 Latihan Soal</b>3 studi kasus penerapan konsep.<br>${st(cnt('l'),3)}</button>
+<button class="mc" onclick="go(10)"><b>💭 Refleksi Pembelajaran</b>Nilai pemahamanmu dan dapatkan rekomendasi.<br>${st(cnt('r'),1)}</button></div>`,
+tujuan:()=>`<div class="row"><div class="col"><h2>Setelah belajar, kamu dapat:</h2><div class="box" style="font-size:21px">Membuat <b>procedure text</b> dengan rinci dan sesuai kaidah kebahasaan, yaitu:<ul style="margin:10px 0 0 24px"><li>menjelaskan definisi dan fungsi procedure text,</li><li>mengenali dan menyusun strukturnya,</li><li>menggunakan unsur kebahasaan yang tepat,</li><li>menyusun langkah secara kronologis.</li></ul></div></div><div class="col"><h2>Peta alur belajar</h2><div class="flow"><span class="n">1 Definisi & Fungsi</span>➜<span class="n">2 Struktur</span>➜<span class="n">3 Unsur Kebahasaan</span>➜<span class="n">4 Menyusun Prosedur</span>➜<span class="n">Latihan Soal</span>➜<span class="n">Refleksi</span></div><div class="fb in" style="display:block;margin-top:18px">Setiap aktivitas memberi umpan balik langsung. Jika jawabanmu belum tepat, kamu akan diarahkan untuk meninjau materi terkait.</div></div></div>`,
+m1:()=>`<div class="row"><div class="col"><div class="box"><h2>Apa itu procedure text?</h2><b>Definisi:</b> teks yang menjelaskan bagaimana sesuatu dibuat atau dilakukan melalui langkah-langkah berurutan.<br><br><b>Fungsi:</b> memandu pembaca mencapai suatu hasil secara tepat dan aman.<br><br><b>Contoh:</b> resep, cara memakai alat, petunjuk merakit, cara membuat akun.<br><br><span class="tag">Kata kunci</span> berurutan · praktis · instruktif</div></div><div class="col"><h2 style="font-size:22px">Benar atau Salah?</h2>${TF.map((t,k)=>`<div class="box" style="margin-bottom:8px;padding:8px 14px;font-size:17px">${t[0]}<div style="margin-top:4px"><button onclick="tf(${k},true)">Benar</button> <button onclick="tf(${k},false)">Salah</button></div><div id="tf${k}" class="fb"></div></div>`).join('')}</div></div>`,
+m2:()=>`<div class="row"><div class="col" style="flex:.8"><h2 style="font-size:22px">Struktur teks (klik bagian)</h2>${P.map((p,k)=>`<button id="pk${k}" style="display:block;width:100%;text-align:left;margin-bottom:10px;font-size:19px;min-height:64px" onclick="part(${k})">${k+1}. ${p[0]} ${S.seen[k]?'✔':''}</button>`).join('')}</div><div class="col"><div class="box" id="pp2" style="height:100%;font-size:19px">Klik salah satu bagian di kiri untuk melihat penjelasan dan contohnya pada teks <i>How to Make Sweet Iced Tea</i>.</div></div></div>`,
+m3:()=>`<div class="row"><div class="col" style="flex:.85"><div class="box"><h2 style="font-size:22px">3 unsur kebahasaan utama</h2><b>1. Kalimat perintah:</b> diawali kata kerja dasar, <i>Mix the flour.</i><br><br><b>2. Penghubung waktu:</b> <i>first, then, next, finally</i>.<br><br><b>3. Keterangan cara:</b> <i>slowly, carefully, gently</i>.<br><br>Tense yang dipakai umumnya simple present.</div></div><div class="col" style="flex:1.15"><h2 style="font-size:22px">Klasifikasikan ungkapan ini</h2>${CI.map((c,k)=>`<div class="box" style="margin-bottom:6px;padding:6px 12px"><b>"${c[0]}"</b><div style="margin-top:3px">${CL.map((l,j)=>`<button style="font-size:15px;padding:4px 8px;min-height:40px" onclick="cls(${k},${j})">${l}</button>`).join(' ')}</div><div id="cl${k}" class="fb"></div></div>`).join('')}</div></div>`,
+m4:()=>`<div class="row"><div class="col" style="flex:.8"><div class="box"><h2 style="font-size:22px">Checklist prosedur rinci</h2>✔ Ada judul (goal)<br>✔ Ada bahan/alat (materials)<br>✔ Langkah kronologis<br>✔ Kalimat perintah<br>✔ Penanda waktu<br>✔ Keterangan cara/jumlah yang jelas<br><br>Langkah yang rinci memuat ukuran, waktu, dan cara, misalnya <i>"Cook for three minutes."</i></div></div><div class="col" style="flex:1.2"><h2 style="font-size:22px">Urutkan: How to Cook Instant Noodles</h2><div id="ol"></div><button class="p" onclick="chk()">Periksa Urutan</button><div id="of" class="fb"></div></div></div>`,
+l1:()=>qv(0),l2:()=>qv(1),l3:()=>qv(2),
+ref:()=>`<div class="row"><div class="col" style="flex:1.2"><h2 style="font-size:22px">Seberapa paham kamu?</h2>${Object.keys(MN).map(k=>`<div class="box" style="margin-bottom:8px;padding:6px 14px;display:flex;align-items:center;gap:10px"><b style="flex:1;font-size:17px">${MN[k]}</b><button id="r1${k}" onclick="rate('${k}','paham')">Sudah Paham</button><button id="r2${k}" onclick="rate('${k}','ulang')">Perlu Diulang</button></div>`).join('')}<textarea placeholder="Catatan singkat: apa yang sudah kamu pahami atau masih membingungkan?"></textarea></div><div class="col" style="flex:.8"><div class="box" style="height:100%"><h2 style="font-size:22px">Rekomendasi untukmu</h2><div id="rc"></div></div></div></div>`
+};
+const qv=n=>{const q=Q[n];return `<div style="max-width:1000px;margin:0 auto"><div class="box" style="font-size:20px;margin-bottom:12px">${q[0]}</div>${q[1].map((o,j)=>`<button id="q${n}_${j}" style="display:block;width:100%;text-align:left;margin-bottom:8px;font-size:18px" onclick="ans(${n},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div id="qf${n}" class="fb"></div></div>`};
+/* ACTIONS */
+function tf(k,v){const ok=TF[k][1]===v,f=$('tf'+k);S.tf[k]=ok;f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'✔ Tepat! ':'✘ Belum tepat. ')+TF[k][2]+(ok?'':' Baca ulang kotak definisi, lalu coba lagi.');if(TF.every((_,j)=>S.tf[j]))S.done.m1=1;bar()}
+function part(k){S.seen[k]=1;P.forEach((_,j)=>{$('pk'+j).className=j==k?'on':'';$('pk'+j).textContent=(j+1)+'. '+P[j][0]+(S.seen[j]?' ✔':'')});$('pp2').innerHTML=`<h2 style="font-size:23px">${P[k][0]}</h2>${P[k][1]}<div class="fb in" style="display:block;margin-top:14px"><b>Pada contoh:</b><br><i>${P[k][2]}</i></div>`;if(P.every((_,j)=>S.seen[j])){S.done.m2=1;$('hint').textContent='✔ Semua bagian sudah dijelajahi. Silakan lanjut.';$('hint').className=''}bar()}
+function cls(k,v){const ok=CI[k][1]===v,f=$('cl'+k);S.cls[k]=ok;f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'✔ Tepat! ':'✘ Belum tepat. ')+CI[k][2]+(ok?'':' Coba kategori lain.');if(CI.every((_,j)=>S.cls[j]))S.done.m3=1;bar()}
+function draw(){$('ol').innerHTML=S.order.map((s,j)=>`<div class="ord" id="o${j}"><b>${j+1}.</b><span>${ST[s]}</span><button onclick="mv(${j},-1)">▲</button><button onclick="mv(${j},1)">▼</button></div>`).join('')}
+function mv(j,d){const t=j+d;if(t<0||t>4)return;[S.order[j],S.order[t]]=[S.order[t],S.order[j]];draw();$('of').className='fb'}
+function chk(){let bad=0;S.order.forEach((s,j)=>{const ok=s==j;$('o'+j).className='ord '+(ok?'good':'bad');if(!ok)bad++});const f=$('of');if(!bad){S.done.m4=1;f.className='fb ok';f.textContent='✔ Tepat! Air harus mendidih sebelum mi dimasukkan, bumbu ditambahkan setelah mi matang, dan penyajian menjadi langkah terakhir.';bar()}else{f.className='fb no';f.innerHTML=`✘ ${bad} langkah belum tepat (merah). Petunjuk: pikirkan apa yang harus terjadi lebih dulu agar langkah berikutnya bisa dilakukan. <button onclick="go(4)" style="min-height:36px;padding:2px 10px">Tinjau Struktur</button>`}}
+function ans(n,j){const q=Q[n],ok=j==q[2],f=$('qf'+n);q[1].forEach((_,x)=>$('q'+n+'_'+x).className=x==j?(ok?'on':'sel'):'');f.className='fb '+(ok?'ok':'no');if(ok){S.done['l'+(n+1)]=1;f.textContent='✔ Tepat! '+q[3]}else{S.wrong[q[4]]=1;f.innerHTML='✘ Belum tepat. '+q[3]+' <button onclick="go('+ids.indexOf(q[4])+')" style="min-height:36px;padding:2px 10px">Tinjau ulang: '+MN[q[4]]+'</button> Atau coba pilihan lain.'}bar()}
+function rate(k,v){S.ref[k]=v;$('r1'+k).className=v=='paham'?'on':'';$('r2'+k).className=v=='ulang'?'on':'';if(Object.keys(MN).every(x=>S.ref[x]))S.done.ref=1;recs();bar()}
+function recs(){Object.keys(MN).forEach(k=>{if(S.ref[k]){$('r1'+k).className=S.ref[k]=='paham'?'on':'';$('r2'+k).className=S.ref[k]=='ulang'?'on':''}});const r=Object.keys(MN).filter(k=>S.ref[k]=='ulang'||S.wrong[k]);$('rc').innerHTML=r.length?'Sebaiknya ulangi:<br><br>'+r.map(k=>`<button style="display:block;width:100%;text-align:left;margin-bottom:8px" onclick="go(${ids.indexOf(k)})">↻ ${MN[k]}</button>`).join(''):'Belum ada materi yang perlu diulang. Nilai semua materi untuk melihat rekomendasi. Kerja bagus!'}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720),e=$('stage');e.style.transform='scale('+s+')';e.style.left=(innerWidth-1280*s)/2+'px';e.style.top=(innerHeight-720*s)/2+'px'}
+addEventListener('resize',fit);fit();render();
+</script>
+</body>
+</html>
